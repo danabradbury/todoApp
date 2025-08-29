@@ -1,0 +1,99 @@
+{
+  "users": [
+    { "id": "u-me", "name": "Me", "roles": ["product_owner", "scrum_master", "contributor"] },
+    { "id": "u-spouse", "name": "Spouse", "roles": ["product_owner"] }
+  ],
+  "validSetupGroups": ["woodworking", "outdoors", "organization"],
+  "items": [
+    {
+      "id": "i-garage-epic",
+      "title": "Clean reorg the garage",
+      "status": "in_progress",
+      "type": "epic",
+  "setupGroups": ["organization"],
+      "estimatePoints": 4,
+      "ownerId": "u-me",
+      "createdAt": "2025-08-01T10:00:00Z",
+      "updatedAt": "2025-08-20T10:00:00Z"
+    },
+    {
+      "id": "i-garage-dod-1",
+      "title": "Garage DoD",
+      "status": "in_progress",
+      "type": "task",
+  "setupGroups": ["woodworking"],
+      "estimatePoints": 2,
+      "ownerId": "u-me",
+      "createdAt": "2025-08-01T10:00:00Z",
+      "updatedAt": "2025-08-20T10:00:00Z"
+    },
+    {
+      "id": "i-parents-threshold",
+      "title": "Parents threshold",
+      "status": "committed",
+      "type": "task",
+  "setupGroups": ["woodworking"],
+      "estimatePoints": 1,
+      "ownerId": "u-me",
+      "createdAt": "2025-08-10T10:00:00Z",
+      "updatedAt": "2025-08-20T10:00:00Z"
+    },
+    {
+      "id": "i-megs-porch-posts",
+      "title": "Megs porch posts",
+      "status": "committed",
+      "type": "task",
+  "setupGroups": ["woodworking"],
+      "estimatePoints": 2,
+      "ownerId": "u-me",
+      "createdAt": "2025-08-05T10:00:00Z",
+      "updatedAt": "2025-08-20T10:00:00Z"
+    },
+    {
+      "id": "i-tabletop-kelly",
+      "title": "Table top for Kelly in AirBNB",
+      "status": "backlog",
+      "type": "task",
+  "setupGroups": ["woodworking"],
+      "estimatePoints": 2,
+      "ownerId": "u-me",
+      "createdAt": "2025-08-15T10:00:00Z",
+      "updatedAt": "2025-08-20T10:00:00Z"
+    },
+    {
+      "id": "i-bench-gym",
+      "title": "Bench for garage gym",
+      "status": "backlog",
+      "type": "task",
+  "setupGroups": ["woodworking"],
+      "estimatePoints": 2,
+      "ownerId": "u-me",
+      "createdAt": "2025-08-15T10:00:00Z",
+      "updatedAt": "2025-08-20T10:00:00Z"
+    },
+    {
+      "id": "i-trail-morgantown",
+      "title": "Pre hunting season trail in morgantown",
+      "status": "backlog",
+      "type": "epic",
+  "setupGroups": ["outdoors"],
+      "estimatePoints": 3,
+      "ownerId": "u-me",
+      "createdAt": "2025-08-02T10:00:00Z",
+      "updatedAt": "2025-08-20T10:00:00Z"
+    }
+  ],
+  "dod": [
+    { "id": "d-g1", "itemId": "i-garage-dod-1", "text": "A place for all tools", "done": false, "order": 1 },
+    { "id": "d-g2", "itemId": "i-garage-dod-1", "text": "No superfluous tools", "done": false, "order": 2 },
+    { "id": "d-g3", "itemId": "i-garage-dod-1", "text": "Working dust collection", "done": false, "order": 3 },
+    { "id": "d-g4", "itemId": "i-garage-dod-1", "text": "Miter saw with dust collection", "done": false, "order": 4 },
+    { "id": "d-g5", "itemId": "i-garage-dod-1", "text": "Table saw with dust collection", "done": false, "order": 5 },
+    { "id": "d-g6", "itemId": "i-garage-dod-1", "text": "Jointer working with sharp knives", "done": false, "order": 6 }
+  ],
+  "relations": [
+    { "id": "r-1", "fromItemId": "i-tabletop-kelly", "toItemId": "i-parents-threshold", "type": "same_setup_as" },
+    { "id": "r-2", "fromItemId": "i-bench-gym", "toItemId": "i-parents-threshold", "type": "same_setup_as" },
+    { "id": "r-3", "fromItemId": "i-garage-epic", "toItemId": "i-garage-dod-1", "type": "child_of" }
+  ]
+}
