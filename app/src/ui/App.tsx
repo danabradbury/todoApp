@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { GalaxyView } from './GalaxyView'
 
 type Status = 'backlog' | 'committed' | 'in_progress' | 'blocked' | 'done'
 type ItemType = 'epic' | 'story' | 'task'
@@ -176,7 +177,7 @@ export function App() {
   const [newStatus, setNewStatus] = useState<Status>('backlog')
   const [newType, setNewType] = useState<ItemType>('task')
   const [newPoints, setNewPoints] = useState<number | ''>('')
-  const [activeTab, setActiveTab] = useState<'in_progress' | 'committed' | 'backlog' | 'batch' | 'admin'>('in_progress')
+  const [activeTab, setActiveTab] = useState<'in_progress' | 'committed' | 'backlog' | 'batch' | 'map' | 'admin'>('in_progress')
   const [editingId, setEditingId] = useState<string | null>(null)
 
   // No next-step computation; DoD is a simple string on items now
@@ -495,11 +496,12 @@ export function App() {
 
       {/* Tabs */}
   <div className="row" style={{ gap: 8, marginTop: 12, marginBottom: 8 }}>
-        {([
+        {([ 
           ['in_progress', 'In Progress'],
           ['committed', 'Commitments'],
           ['backlog', 'Backlog / Wish List'],
           ['batch', 'Batch by Setup'],
+          ['map', 'Map'],
           ['admin', 'Admin']
         ] as const).map(([key, label]) => (
           <button
@@ -520,6 +522,17 @@ export function App() {
     {inProgress.length === 0 && <div>No items in progress yet.</div>}
     {getRootsForStatus('in_progress').map(i => renderTree(i, 0, 'in_progress'))}
   </Section>
+  )}
+
+  {activeTab === 'map' && (
+    <Section title="Map">
+      <div style={{ marginBottom: 8, color: '#666' }}>Size = points; color = status; epic/story/task vary in base size.</div>
+      <GalaxyView
+        items={data.items.map(i => ({ id: i.id, title: i.title, status: i.status, type: i.type, estimatePoints: i.estimatePoints }))}
+        relations={data.relations}
+        onSelect={(id) => setEditingId(id)}
+      />
+    </Section>
   )}
 
   {activeTab === 'committed' && (
